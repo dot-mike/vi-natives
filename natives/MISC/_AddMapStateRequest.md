@@ -6,14 +6,26 @@ confidence: rage.tools exe-behaviour-medium
 
 ```c
 // 0xEB259A73699446F5
-void _ADD_MAP_STATE_REQUEST(int p0, int p1, int p2, int p3, BOOL p4, BOOL p5, float p6, int p7);
+void _ADD_MAP_STATE_REQUEST(Hash requester, Hash key, Hash value, int p3, BOOL p4, BOOL p5, float p6, int p7);
+```
+
+Asks for a map state key to take a value. Each requester keeps one request per key and the highest priority request wins. Read the result with `_GET_ACTIVE_MAP_STATE`, withdraw the request with `_REMOVE_MAP_STATE_REQUEST`.
+
+Map layers are map state keys. The key is `joaat` of the layer name, as listed in a layer manifest such as `levels/americas/gameshapes/americascommon.rpf/americascommon/layermanifest.#mt`. Each gameshape file names its layer key in field `0x19579573`. Protected areas (gameshapes with area rules) are such layers, so scripts switch their rules on and off with this native:
+
+```c
+// bankheistsetup: turn the bank's protected area off
+_ADD_MAP_STATE_REQUEST(GET_HASH_OF_THIS_SCRIPT_NAME(), joaat("ds13_bank_1_protectedarea"), joaat("disabled"), 3000000, 1, 0, 0, 0);
+
+// busybodyneighbourshoppingtask: turn the neighbour's protected area on
+_ADD_MAP_STATE_REQUEST(GET_HASH_OF_THIS_SCRIPT_NAME(), joaat("busybodyneighbour_protected"), joaat("protected"), 20, 1, 0, 0, 0);
 ```
 
 ## Parameters
-* **p0**:
-* **p1**:
-* **p2**:
-* **p3**:
+* **requester**: Who asks, usually `GET_HASH_OF_THIS_SCRIPT_NAME()`.
+* **key**: The map state key, for example a layer name hash.
+* **value**: The value hash, for example `joaat("disabled")` or `joaat("protected")`. busybodyneighbourshoppingtask also uses `0xAC154D95`.
+* **p3**: Scripts pass 3000000 or 20.
 * **p4**:
 * **p5**:
 * **p6**:

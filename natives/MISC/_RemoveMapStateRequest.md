@@ -6,12 +6,14 @@ confidence: rage.tools exe-behaviour-medium
 
 ```c
 // 0xE52EA7D1124F58AF
-void _REMOVE_MAP_STATE_REQUEST(int p0, int p1, BOOL p2);
+void _REMOVE_MAP_STATE_REQUEST(Hash requester, Hash key, BOOL p2);
 ```
 
+Withdraws a request made with `_ADD_MAP_STATE_REQUEST`. Scripts often call it right before a new request for the same key.
+
 ## Parameters
-* **p0**:
-* **p1**:
+* **requester**: The requester used for the request.
+* **key**: The map state key.
 * **p2**:
 
 ## Research

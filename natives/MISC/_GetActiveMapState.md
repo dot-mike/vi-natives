@@ -6,13 +6,16 @@ confidence: rage.tools exe-behaviour-medium
 
 ```c
 // 0xD27A19DCD53DA5DB
-Hash _GET_ACTIVE_MAP_STATE(int p0);
+Hash _GET_ACTIVE_MAP_STATE(Hash key);
 ```
 
+Returns the value a map state key has now, after all requests made with `_ADD_MAP_STATE_REQUEST`.
+
 ## Parameters
-* **p0**:
+* **key**: The map state key, for example a layer name hash.
 
 ## Return value
+The current value hash, such as `joaat("disabled")`, or 0 when the key has no state.
 
 ## Research
 ```json
