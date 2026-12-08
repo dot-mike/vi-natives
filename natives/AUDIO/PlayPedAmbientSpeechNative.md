@@ -54,6 +54,10 @@ Game scripts use `speech_params_force` (0xF85DD899), `speech_params_beat` (0xA7D
 
 `_PLAY_AMBIENT_SPEECH_WITH_PARAMS`, `_PLAY_PED_AMBIENT_SPEECH_FROM_ENTITY_NATIVE`, `PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE` and `_CREATE_NEW_SCRIPTED_PED_AMBIENT_SPEECH` read the same object through the same routine.
 
+### Code reading
+
+The handler's worker at 0x144C0D280 converts the script object with the routine at 0x142AAA9E0, which reads the fields in the table. 189 of the 703 literal context hashes that the game's scripts put in this object equal the partial joaat of a known clip context name.
+
 ### Observed
 
 Tested in the game on the player and on a spawned ped, with `speech_params_force`, +0x18 = 0, +0x24 = 2, +0x28 = 1 and the other fields at the script defaults:
@@ -70,6 +74,30 @@ Tested in the game on the player and on a spawned ped, with `speech_params_force
 ## Return value
 True when the game accepted the speech request. False when the ped does not exist or the game refuses the request, as it did for an unknown context hash.
 
+## Examples
+Make the player say a line of the `GREET_FRIENDLY` context
+
+```cpp
+// A script string object. Its characters start at +0x28.
+alignas(16) uint8_t name[0x28 + 32] = {};
+std::strcpy(reinterpret_cast<char*>(name + 0x28), "GREET_FRIENDLY");
+const uint64_t nameAddress = reinterpret_cast<uint64_t>(name);
+
+alignas(16) uint8_t params[0x50] = {};
+const auto put = [&](size_t at, uint32_t value) { std::memcpy(params + at, &value, sizeof(value)); };
+// The context hash at +0x10 stays 0, so the game hashes the name.
+std::memcpy(params + 0x08, &nameAddress, sizeof(nameAddress));
+// joaat("speech_params_force")
+constexpr Hash kSpeechParamsForce = 0xF85DD899u;
+put(0x1C, kSpeechParamsForce);
+put(0x24, 2);
+put(0x28, 1);
+put(0x3C, 2);
+put(0x40, 2);
+params[0x44] = params[0x45] = params[0x46] = 1;
+const bool accepted = AUDIO::PLAY_PED_AMBIENT_SPEECH_NATIVE(PLAYER::PLAYER_PED_ID(), params);
+```
+
 ## Research
 ```json
 {
@@ -77,6 +105,6 @@ True when the game accepted the speech request. False when the ped does not exis
  "calls": 1169,
  "arg_cells": 3,
  "return_cells": 1,
- "evidence": "hash identity: GTA VI hash = swapped+inverted gta5 hash 0x8E04FEDD28D42462 (PLAY_PED_AMBIENT_SPEECH_NATIVE) | handler 144c0d280 converts the script object with 142aaa9e0: context hash +0x10 or string +0x08 hashed, voice +0x14, variation +0x18, preset +0x1C, entity +0x2C | 189 of the 703 literal context hashes in the game's scripts equal the partial joaat of a known clip context name, 4 equal the plain joaat | tested in the game: plain joaat of GREET_FRIENDLY refused, a script context hash and the name as a string both played"
+ "evidence": "hash identity: GTA VI hash = swapped+inverted gta5 hash 0x8E04FEDD28D42462 (PLAY_PED_AMBIENT_SPEECH_NATIVE)"
 }
 ```

@@ -10,13 +10,21 @@ confidence: rage.tools iter1-high
 BOOL _PLAY_PED_AMBIENT_SPEECH_FROM_ENTITY_NATIVE(Entity entity, Any* speechParams);
 ```
 
-The speech params object is the one [PLAY_PED_AMBIENT_SPEECH_NATIVE](PlayPedAmbientSpeechNative.md) takes: the handler reads it with the same routine. The context hash at +0x10 is a partial joaat, not the plain joaat of the name.
+The speech params object is the one [PLAY_PED_AMBIENT_SPEECH_NATIVE](PlayPedAmbientSpeechNative.md) takes: the handler reads it with the same routine. The context hash at +0x10 is a partial joaat, not the plain joaat of the name. Not called in the game. The example follows the game's own script calls.
 
 ## Parameters
 * **entity**:
 * **speechParams**: Pointer to the speech params object.
 
 ## Return value
+
+## Examples
+Play a line from an entity
+
+```cpp
+// params: a speech params object, filled as on the PLAY_PED_AMBIENT_SPEECH_NATIVE page.
+const bool accepted = AUDIO::_PLAY_PED_AMBIENT_SPEECH_FROM_ENTITY_NATIVE(entity, params);
+```
 
 ## Research
 ```json

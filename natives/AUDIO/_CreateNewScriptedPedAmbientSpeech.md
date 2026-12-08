@@ -20,6 +20,26 @@ Tested in the game on the player: six calls with a context hash from a game scri
 ## Return value
 The id of the prepared speech, or -1.
 
+## Examples
+Prepare a line for the player and check that the game took it
+
+```cpp
+alignas(16) uint8_t params[0x50] = {};
+const auto put = [&](size_t at, uint32_t value) { std::memcpy(params + at, &value, sizeof(value)); };
+// A context hash that game scripts pass. It is a partial joaat.
+constexpr Hash kContext = 0xAA85B828u;
+put(0x10, kContext);
+// joaat("speech_params_force")
+constexpr Hash kSpeechParamsForce = 0xF85DD899u;
+put(0x1C, kSpeechParamsForce);
+put(0x24, 2);
+put(0x28, 1);
+const int speech = AUDIO::_CREATE_NEW_SCRIPTED_PED_AMBIENT_SPEECH(PLAYER::PLAYER_PED_ID(), params);
+if (speech == -1) {
+    // refused
+}
+```
+
 ## Research
 ```json
 {
