@@ -10,8 +10,10 @@ confidence: rage.tools exe-ghidra-medium
 BOOL _PLAY_AMBIENT_SPEECH_WITH_PARAMS(Any* speechParams, BOOL p1);
 ```
 
+The speech params object is the one [PLAY_PED_AMBIENT_SPEECH_NATIVE](PlayPedAmbientSpeechNative.md) takes: the handler reads it with the same routine. The context hash at +0x10 is a partial joaat, not the plain joaat of the name.
+
 ## Parameters
-* **speechParams**:
+* **speechParams**: Pointer to the speech params object.
 * **p1**:
 
 ## Return value

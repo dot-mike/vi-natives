@@ -6,12 +6,14 @@ confidence: rage.tools hash-proven
 
 ```c
 // 0x12CC81BA129BFFE8
-BOOL PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE(Vector3 p0, Any* p1);
+BOOL PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE(Vector3 position, Any* speechParams);
 ```
 
+The speech params object is the one [PLAY_PED_AMBIENT_SPEECH_NATIVE](PlayPedAmbientSpeechNative.md) takes: the handler reads it with the same routine. The context hash at +0x10 is a partial joaat, not the plain joaat of the name.
+
 ## Parameters
-* **p0**:
-* **p1**:
+* **position**:
+* **speechParams**: Pointer to the speech params object.
 
 ## Return value
 
