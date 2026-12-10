@@ -21,7 +21,7 @@ Both flags false: the conversation went from state 6 (playing) to state 0 and `I
 With `stopAfterCurrentLine` true on a playing conversation the native returned 0 but the conversation stayed in state 6 and playing for at least 3 s, longer than the ~1.4 s the same conversation takes to end by itself. This was not understood. `stopWithDelay` true was not observed on a playing conversation: the one run showed state 0 at once but the conversation had probably already died while loading.
 
 ### Caveats
-After one of these tests the test conversation could no longer be loaded in the game session (state 2 then 0, play returns 5), so the flag cases could not be repeated; it is not known whether the two events are related. Stopping a conversation that was started by another script is not tested.
+After one of these tests the test conversation could no longer be loaded in the game session (state 2 then 0, play returns 5), so the flag cases could not be repeated; it is not known whether the two events are related. Stopping a conversation that another script started works: with both flags false it stopped a phone call conversation that the game's call manager played (`pv_recovery_mech_impound1`, id 0xAD3E6B45) when line index 3 began, so that line was not heard. Tested on build 1.0.2.1.
 
 ## Parameters
 * **conversationId**: Conversation root hash, the same value passed to CreateNewScriptedConversation.
