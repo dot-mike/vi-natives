@@ -25,6 +25,7 @@ Tested in the game on build 1.0.2.1. The node id came from `GET_NTH_CLOSEST_VEHI
 - In three calls the spot was also 1.9 to 2.0 m to the right of the heading. There the node lookup wrote 2 to its int output. In the fourth call the spot was on the node's line, and the int output was 1.
 - A vehicle created at the spot with 57.55 degrees turned into 1.00 radians reported 1.00 from GET_ENTITY_HEADING.
 - One later call faulted at the aligned store. Its `outCoords` was a struct member with 4-byte alignment.
+- With `outCoords` as `alignas(16) float[4]`, six later calls in a row ran without a fault. Each gave a spot 2.3 to 9.1 m from its node, and a heading within 0.01 radians of the node heading once turned into radians. A tow truck was then created at each spot with that heading.
 
 The game's scripts multiply the heading by 0.017453292 after 2 of their 6 calls.
 
